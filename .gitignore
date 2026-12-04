@@ -1,0 +1,6 @@
+# Built by the Pages workflow, and locally by build.mjs and build-index.mjs.
+/*.html
+_site/
+# Screenshots from checking a figure.
+shots/
+.DS_Store
