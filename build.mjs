@@ -144,13 +144,13 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tereza's AI Journal ${esc(meta.log)}: ${esc(plainTitle)}</title>
+<title>Tereza's AI Coding Journal ${esc(meta.log)}: ${esc(plainTitle)}</title>
 <style>${css}${fig ? '\n' + fig.css : ''}</style>
 </head>
 <body>
 <main>
   <header class="hero">
-    <p class="kicker"><a href="index.html">Tereza's AI Journal</a> · Entry ${esc(meta.log)} · ${dateText} · covers ${esc(meta.window)}</p>
+    <p class="kicker"><a href="index.html">Tereza's AI Coding Journal</a> · Entry ${esc(meta.log)} · ${dateText} · covers ${esc(meta.window)}</p>
     <h1>${inline(meta.title)}</h1>
     <div class="lead">${blocks(intro.lines)}</div>
   </header>

@@ -1,4 +1,4 @@
-# Tereza's AI Journal
+# Tereza's AI Coding Journal
 
 A weekly journal of staying up to date and improving my AI coding workflows. Each week an agent reads a fixed list of sources and tells me what to adopt, try or ignore. Each entry records what it recommended, what I tried, and what happened.
 

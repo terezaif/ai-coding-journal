@@ -61,14 +61,14 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tereza's AI Journal: learning to work with AI coding agents</title>
+<title>Tereza's AI Coding Journal: learning to work with AI coding agents</title>
 <style>${css}${tocCss}</style>
 </head>
 <body>
 <main>
   <header class="hero">
     <p class="kicker">A weekly journal · ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} so far</p>
-    <h1>Tereza's AI <em>Journal</em></h1>
+    <h1>Tereza's AI Coding <em>Journal</em></h1>
     <div class="lead"><p>Each week an agent reads a fixed list of sources on working with AI coding agents and tells me what to adopt, try or ignore, judged against how I work today. Each entry records what it recommended, what I tried, and what happened.</p></div>
   </header>
 
