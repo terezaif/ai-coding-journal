@@ -1,5 +1,6 @@
 // Builds one log page from a Markdown entry, the experiments register and the week's figure.
 //   node build.mjs entries/2026-w49.md [--no-figure]
+// The figure is read from figures/<entry name>/out. With no such folder the page is built without one.
 // Writes <entry name>.html next to this file: one file, no dependencies.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
@@ -103,9 +104,10 @@ const count = (s) => regRows.filter((r) => statusOf(r) === s).length;
 
 // ---------- the figure ----------
 let fig = null;
-const out = join(here, 'figure', 'out');
-if (!noFigure) {
-  for (const f of ['figure.html', 'figure.css', 'figure.js']) if (!existsSync(join(out, f))) { console.error(`missing figure/out/${f}: run node figure/build.mjs, or pass --no-figure`); process.exit(1); }
+const out = join(here, 'figures', name, 'out');
+if (!noFigure && !existsSync(out)) { console.log(`no figures/${name}/out: building without a figure`); }
+if (!noFigure && existsSync(out)) {
+  for (const f of ['figure.html', 'figure.css', 'figure.js']) if (!existsSync(join(out, f))) { console.error(`missing figures/${name}/out/${f}: run node figures/${name}/build.mjs, or pass --no-figure`); process.exit(1); }
   fig = { html: readFileSync(join(out, 'figure.html'), 'utf8'), css: readFileSync(join(out, 'figure.css'), 'utf8'), js: readFileSync(join(out, 'figure.js'), 'utf8') };
 }
 
@@ -131,7 +133,7 @@ const figBlock = fig ? `
   <div class="top">
     <div class="figwrap iso" data-theme="dark">${fig.html}</div>
     <aside>
-      <h2 class="figtitle">Fig 1: ${esc(meta.figure_title || '')}</h2>
+      <h2 class="figtitle">Fig ${Number(meta.log)}: ${esc(meta.figure_title || '')}</h2>
       <p class="figcap">${inline(meta.figure_caption || '')}</p>
       ${stats}
     </aside>
